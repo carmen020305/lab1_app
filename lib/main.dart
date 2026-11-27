@@ -1,4 +1,6 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'models/user.dart';
 import 'models/bank_account.dart';
@@ -8,12 +10,20 @@ import 'models/magazine.dart';
 import 'models/library.dart';
 import 'screens/todo_screen.dart';
 import 'models/todo.dart';
+import 'todos/bloc/todo_bloc.dart';
+import 'todos/bloc/todo_event.dart';
+import 'todos/todo_repository.dart';
 
 void main() {
   const a = Todo(userId: 1, id: 1, title: 'test', completed: false);
   const b = Todo(userId: 1, id: 1, title: 'test', completed: false);
   debugPrint('${a == b}');
-  runApp(const MyApp());
+  runApp(
+    BlocProvider(
+      create: (_) => TodoBloc(TodoRepository(Dio()))..add(LoadTodos()),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
